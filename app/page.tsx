@@ -28,6 +28,20 @@ export default function Home() {
   const projects = [
     {
       number: "02",
+      category: "Healthcare Data Engineering",
+      title: "ClaimFlow",
+      subtitle: "Claims Intelligence",
+      tech: "Python · Apache Airflow · DuckDB · Parquet · Next.js · Docker",
+      description:
+        "An end-to-end healthcare claims platform processing 857K+ synthetic CMS claim records through privacy-aware canonical modeling, data-quality validation, payment intelligence, and explainable peer benchmarking across 759K+ claims.",
+      demo:
+        "https://claimflow-healthcare-claims-intelli.vercel.app/",
+      github:
+        "https://github.com/jaskiratnandhra/claimflow-healthcare-claims-intelligence",
+      glow: "bg-teal-500/20",
+    },
+    {
+      number: "03",
       category: "Lakehouse Architecture",
       title: "Multi-Source",
       subtitle: "Iceberg Lakehouse",
@@ -41,7 +55,7 @@ export default function Home() {
       glow: "bg-blue-500/20",
     },
     {
-      number: "03",
+      number: "04",
       category: "Real-Time Analytics",
       title: "Real-Time IoT",
       subtitle: "Sensor Analytics",
@@ -55,7 +69,7 @@ export default function Home() {
       glow: "bg-cyan-500/20",
     },
     {
-      number: "04",
+      number: "05",
       category: "Machine Learning",
       title: "Azure Predictive",
       subtitle: "Maintenance",
@@ -69,7 +83,7 @@ export default function Home() {
       glow: "bg-purple-500/20",
     },
     {
-      number: "05",
+      number: "06",
       category: "AWS Data Engineering",
       title: "Bronze · Silver · Gold",
       subtitle: "Sensor Lakehouse",
