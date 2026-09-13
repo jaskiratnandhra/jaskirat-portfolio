@@ -1,318 +1,295 @@
-export default function Home() {
-  const solarSkills = [
-    "Snowflake",
-    "Python",
-    "SQL",
-    "Matillion",
-    "AWS",
-    "Tableau",
-    "Power BI",
-  ];
+import Interactions from "./interactions";
 
-  const fluidraSkills = [
-    "Snowflake",
-    "Power BI",
-    "Python",
-    "Machine Learning",
-    "Power Automate",
-  ];
+const experience = [
+  {
+    dates: "Sep 2026 — Present",
+    company: "Solar Turbines",
+    location: "San Diego, CA",
+    role: "GenAI Developer",
+    current: true,
+    summary:
+      "Building enterprise conversational agents that make complex operational information easier for internal business teams to access and understand.",
+    highlights: [
+      "Developing agent experiences across Snowflake and AWS Bedrock.",
+      "Working with structured data and unstructured technical content, including documents, drawings, agreements, and bills of materials.",
+      "Enabling agents to retrieve knowledge, query governed databases, call tools, and produce decision-ready answers.",
+    ],
+    skills: ["AI Agents", "Snowflake", "AWS Bedrock", "Python"],
+  },
+  {
+    dates: "Apr 2025 — Aug 2026",
+    company: "Solar Turbines",
+    location: "San Diego, CA",
+    role: "Data Engineer",
+    summary:
+      "Built enterprise data pipelines, manufacturing models, and operational analytics used by engineering and business teams.",
+    highlights: [
+      "Developed Snowflake and Matillion pipelines integrating manufacturing and enterprise data.",
+      "Created production scoreboards, labor-utilization analytics, and planning models across operational workflows.",
+      "Improved reporting reliability and reduced manual work through reusable data models and automation.",
+    ],
+    skills: ["Snowflake", "Matillion", "SQL", "Oracle", "AWS", "Tableau"],
+  },
+  {
+    dates: "Oct 2024 — Apr 2025",
+    company: "Fluidra North America",
+    location: "Carlsbad, CA",
+    role: "Customer Data Specialist",
+    summary:
+      "Connected customer, sales, and operational data to executive analytics, forecasting, and automated business workflows.",
+    highlights: [
+      "Built approximately 50 data-quality KPIs across CRM and enterprise systems.",
+      "Automated recurring processes, saving approximately 12 hours of manual work each month.",
+      "Developed forecasting models and analytics that supported North American operations.",
+    ],
+    skills: ["Snowflake", "Power BI", "Python", "Salesforce", "Power Automate"],
+  },
+  {
+    dates: "Jun 2024 — Oct 2024",
+    company: "SamTrans",
+    location: "San Carlos, CA",
+    role: "IT Summer Intern",
+    summary:
+      "Created operational analytics and automation for public-transportation business processes.",
+    highlights: [
+      "Built Power BI reporting from Excel, Power Apps, and SharePoint sources.",
+      "Used Python, OCR, and Power Automate to reduce repetitive work by approximately 15 hours per month.",
+    ],
+    skills: ["Power BI", "Python", "Power Automate", "OCR"],
+  },
+  {
+    dates: "May 2023 — Aug 2023",
+    company: "Solar Turbines",
+    location: "San Diego, CA",
+    role: "Finance Services Technician — Analytics Intern",
+    summary:
+      "Supported analytics and data initiatives spanning graph visualization, Snowflake data preparation, and predictive maintenance.",
+    highlights: [],
+    skills: ["AWS Neptune", "Snowflake", "Excel", "Analytics"],
+  },
+  {
+    dates: "2021 — 2022",
+    company: "Lectrix E-Vehicle · ResoluteAI",
+    location: "India",
+    role: "Data Science & Machine Learning Intern",
+    summary:
+      "Built my foundation through recommendation systems, IoT analysis, computer vision datasets, automation, and machine-learning prototypes.",
+    highlights: [],
+    skills: ["Python", "Machine Learning", "Computer Vision", "MongoDB"],
+  },
+];
 
-  const samtransSkills = [
-    "Power BI",
-    "Python",
-    "Power Automate",
-    "OCR",
-    "Analytics",
-  ];
+const projects = [
+  {
+    label: "Healthcare Data Engineering",
+    title: "ClaimFlow Claims Intelligence",
+    description:
+      "An end-to-end platform processing 857K+ synthetic CMS claim records through Airflow orchestration, privacy-aware modeling, quality validation, and explainable peer benchmarking.",
+    tech: "Python · Airflow · DuckDB · Parquet · Docker · Next.js",
+    demo: "https://claimflow-healthcare-claims-intelli.vercel.app/",
+    github:
+      "https://github.com/jaskiratnandhra/claimflow-healthcare-claims-intelligence",
+    flow: ["CMS claims", "Airflow pipeline", "Analytics"],
+  },
+  {
+    label: "AWS Lakehouse",
+    title: "Multi-Source Iceberg Lakehouse",
+    description:
+      "An AWS data platform integrating IoT, ERP, and CRM-style sources into incremental Apache Iceberg tables and analytics-ready marts.",
+    tech: "AWS · Iceberg · Glue · Spark · Athena · Step Functions",
+    demo:
+      "https://multi-source-integration-to-iceberg-lakehouse-marts.streamlit.app/",
+    github:
+      "https://github.com/jaskiratnandhra/Multi-Source-Integration-to-Iceberg-Lakehouse-Marts",
+    flow: ["IoT · ERP · CRM", "Iceberg lakehouse", "Data marts"],
+  },
+  {
+    label: "Machine Learning",
+    title: "Azure Predictive Maintenance",
+    description:
+      "A predictive-maintenance application that turns equipment telemetry into failure-risk insights and practical maintenance recommendations.",
+    tech: "Azure · Python · Machine Learning · Streamlit",
+    demo: "https://microsoft-azure-predictive-maintenance-2026.streamlit.app/",
+    github:
+      "https://github.com/jaskiratnandhra/Microsoft-Azure-Predictive-Maintenance",
+    flow: ["Sensor data", "ML model", "Risk insight"],
+  },
+];
 
-  const projects = [
-    {
-      number: "02",
-      category: "Healthcare Data Engineering",
-      title: "ClaimFlow",
-      subtitle: "Claims Intelligence",
-      tech: "Python · Apache Airflow · DuckDB · Parquet · Next.js · Docker",
-      description:
-        "An end-to-end healthcare claims platform processing 857K+ synthetic CMS claim records through privacy-aware canonical modeling, data-quality validation, payment intelligence, and explainable peer benchmarking across 759K+ claims.",
-      demo:
-        "https://claimflow-healthcare-claims-intelli.vercel.app/",
-      github:
-        "https://github.com/jaskiratnandhra/claimflow-healthcare-claims-intelligence",
-      glow: "bg-teal-500/20",
-    },
-    {
-      number: "03",
-      category: "Lakehouse Architecture",
-      title: "Multi-Source",
-      subtitle: "Iceberg Lakehouse",
-      tech: "AWS · S3 · Glue · Iceberg · Athena · Step Functions",
-      description:
-        "A multi-source data platform integrating operational datasets into an Apache Iceberg lakehouse architecture for scalable analytics and curated data marts.",
-      demo:
-        "https://multi-source-integration-to-iceberg-lakehouse-marts.streamlit.app/",
-      github:
-        "https://github.com/jaskiratnandhra/Multi-Source-Integration-to-Iceberg-Lakehouse-Marts",
-      glow: "bg-blue-500/20",
-    },
-    {
-      number: "04",
-      category: "Real-Time Analytics",
-      title: "Real-Time IoT",
-      subtitle: "Sensor Analytics",
-      tech: "Python · Streaming · IoT · Sensor Data",
-      description:
-        "A real-time analytics application for ingesting, processing, and exploring IoT sensor data through an interactive Streamlit interface.",
-      demo:
-        "https://iot-sensor-real-time-streaming-analytics.streamlit.app/",
-      github:
-        "https://github.com/jaskiratnandhra/IoT-Sensor-Real-Time-Streaming-Analytics",
-      glow: "bg-cyan-500/20",
-    },
-    {
-      number: "05",
-      category: "Machine Learning",
-      title: "Azure Predictive",
-      subtitle: "Maintenance",
-      tech: "Microsoft Azure · Python · Machine Learning · Streamlit",
-      description:
-        "A predictive maintenance application designed to identify equipment failure risk and surface model-driven maintenance insights.",
-      demo:
-        "https://microsoft-azure-predictive-maintenance-2026.streamlit.app/",
-      github:
-        "https://github.com/jaskiratnandhra/Microsoft-Azure-Predictive-Maintenance",
-      glow: "bg-purple-500/20",
-    },
-    {
-      number: "06",
-      category: "AWS Data Engineering",
-      title: "Bronze · Silver · Gold",
-      subtitle: "Sensor Lakehouse",
-      tech: "AWS · Lakehouse · Medallion Architecture · Streamlit",
-      description:
-        "A batch sensor data pipeline demonstrating Bronze, Silver, and Gold data layers for transforming raw operational data into analytics-ready datasets.",
-      demo:
-        "https://batch-sensor-upload-to-bronze-silver-gold-lakehouse-aws.streamlit.app/",
-      github:
-        "https://github.com/jaskiratnandhra/Batch-Sensor-Upload-to-Bronze_Silver_Gold-Lakehouse-AWS",
-      glow: "bg-emerald-500/20",
-    },
-  ];
+const skillGroups = [
+  ["Agent & AI", "Snowflake AI · AWS Bedrock · Agent workflows · Retrieval · Machine learning"],
+  ["Data Engineering", "Snowflake · Matillion · Airflow · Spark · dbt · Iceberg · ETL/ELT"],
+  ["Languages & Cloud", "Python · SQL · JavaScript · AWS · Azure · Docker · Git"],
+  ["Analytics", "Tableau · Power BI · Power Query · Pandas · scikit-learn"],
+];
 
+function Arrow() {
   return (
-    <main className="min-h-screen overflow-hidden bg-black text-white">
-      {/* Navigation */}
-      <nav className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-black/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-          <a
-            href="#"
-            className="text-sm font-semibold tracking-tight transition-opacity hover:opacity-60"
-          >
-            Jaskirat.
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+      <path
+        d="M3 13 13 3m0 0H6m7 0v7"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ExternalLink({
+  href,
+  children,
+  primary = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  primary?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={primary ? "button button-primary" : "button button-secondary"}
+    >
+      {children} <Arrow />
+    </a>
+  );
+}
+
+export default function Home() {
+  return (
+    <main id="top">
+      <Interactions />
+      <div className="scroll-progress" aria-hidden="true" />
+      <nav className="navigation">
+        <div className="container nav-content">
+          <a className="brand" href="#top">
+            Jaskirat<span>.</span>
           </a>
-
-          <div className="flex items-center gap-4 text-xs text-zinc-400 sm:gap-6 sm:text-sm">
-            <a href="#work" className="transition-colors hover:text-white">
-              Work
-            </a>
-
-            <a
-              href="#experience"
-              className="transition-colors hover:text-white"
-            >
-              Experience
-            </a>
-
-            <a href="#about" className="transition-colors hover:text-white">
-              About
-            </a>
-
-            <a href="#contact" className="transition-colors hover:text-white">
-              Contact
-            </a>
+          <div className="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
           </div>
+          <a className="resume-link" href="/resume.pdf" target="_blank">
+            Résumé <Arrow />
+          </a>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative flex min-h-screen items-center justify-center px-6 pt-16">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/[0.05] blur-[150px]" />
-
-        <div className="relative mx-auto w-full max-w-7xl">
-          <p className="animate-fade-up mb-6 text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Data Engineer · AI Builder
-          </p>
-
-          <h1 className="animate-fade-up-delay-1 max-w-6xl text-5xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl md:text-8xl lg:text-9xl">
-            I build data systems
-            <span className="block text-zinc-500">
-              that turn complexity
-            </span>
-            into decisions.
-          </h1>
-
-          <div className="animate-fade-up-delay-2 mt-10 flex max-w-3xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-xl text-lg leading-8 text-zinc-400 md:text-xl">
-              Data Engineer building cloud data platforms, manufacturing
-              analytics, and AI-powered applications with Snowflake, Python,
-              SQL, and AWS.
+      <header className="hero">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="container hero-layout">
+          <div className="hero-main" data-reveal>
+            <p className="eyebrow">Hello, I&apos;m</p>
+            <h1>Jaskirat Singh Nandhra.</h1>
+            <p className="hero-role">
+              GenAI Developer at <strong>Solar Turbines</strong>
             </p>
-
-            <a
-              href="#work"
-              className="group inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-[1.03] hover:bg-zinc-200"
-            >
-              View my work
-              <span className="transition-transform duration-300 group-hover:translate-y-1">
-                ↓
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Impact */}
-      <section className="border-t border-white/10 px-6 py-24 md:py-32">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-12 text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Impact
-          </p>
-
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-            {[
-              ["10+", "Data pipelines built"],
-              ["80%", "Less manual reporting"],
-              ["60%", "Faster dashboard refresh"],
-              ["30+", "Engineers supported"],
-            ].map(([number, label]) => (
-              <div
-                key={label}
-                className="group transition-transform duration-300 hover:-translate-y-1"
-              >
-                <p className="text-5xl font-semibold tracking-tight transition-colors group-hover:text-zinc-300 md:text-6xl">
-                  {number}
-                </p>
-
-                <p className="mt-3 text-sm text-zinc-500">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Work */}
-      <section
-        id="work"
-        className="scroll-mt-16 border-t border-white/10 px-6 py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-14">
-            <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-              Selected Work
+            <p className="hero-description">
+              I build enterprise AI agents and trusted data platforms that help
+              teams move from complex information to useful answers.
             </p>
-
-            <h2 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl md:text-7xl">
-              Data engineering built
-              <span className="block text-zinc-500">
-                for the real world.
-              </span>
-            </h2>
-          </div>
-
-          {/* Professional Work */}
-          <div className="group relative mb-6 min-h-[560px] overflow-hidden rounded-[32px] border border-white/10 bg-zinc-950 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 md:p-12">
-            <div className="absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full bg-blue-500/20 blur-[120px] transition-all duration-700 group-hover:scale-125 group-hover:bg-blue-500/30" />
-
-            <div className="relative z-10 flex min-h-[470px] flex-col justify-between">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-sm uppercase tracking-[0.2em] text-zinc-500">
-                  01 · Enterprise Data
-                </p>
-
-                <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400">
-                  Professional Work
-                </span>
-              </div>
-
-              <div>
-                <p className="mb-4 text-sm text-zinc-500">
-                  Snowflake · Matillion · Python · Oracle · AWS
-                </p>
-
-                <h3 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl md:text-7xl">
-                  Manufacturing
-                  <span className="block text-zinc-500">
-                    Data Platform
-                  </span>
-                </h3>
-
-                <p className="mt-7 max-w-2xl text-base leading-7 text-zinc-400 md:text-lg">
-                  Building scalable pipelines and centralized data models that
-                  transform manufacturing and enterprise data into reliable,
-                  decision-ready analytics.
-                </p>
-
-                <div className="mt-8">
-                  <span className="inline-flex rounded-full border border-white/10 px-5 py-2.5 text-sm text-zinc-500">
-                    Enterprise case study · Internal systems protected
-                  </span>
-                </div>
-              </div>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#experience">
+                View my experience
+              </a>
+              <ExternalLink href="https://www.linkedin.com/in/-jaskirat-singh-nandhra/">
+                LinkedIn
+              </ExternalLink>
             </div>
           </div>
 
-          {/* Public Projects */}
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
+          <aside className="profile-card" data-reveal data-tilt>
+            <div className="profile-status">
+              <span />
+              Professional snapshot
+            </div>
+            <h2>Enterprise AI + Data</h2>
+            <p>Building practical systems for real business operations.</p>
+            <dl>
+              <div>
+                <dt>Current</dt>
+                <dd>GenAI Developer</dd>
+              </div>
+              <div>
+                <dt>Company</dt>
+                <dd>Solar Turbines</dd>
+              </div>
+              <div>
+                <dt>Platforms</dt>
+                <dd>Snowflake · Bedrock</dd>
+              </div>
+              <div>
+                <dt>Credential</dt>
+                <dd>SnowPro Core</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div className="container career-strip" aria-label="Career progression">
+          {[
+            ["2021", "Machine Learning"],
+            ["2022", "Data Science"],
+            ["2025", "Data Engineering"],
+            ["2026", "GenAI Development"],
+          ].map(([year, label], index) => (
+            <div key={year} className="career-step" data-reveal style={{ "--delay": `${index * 90}ms` } as React.CSSProperties}>
+              <span>{year}</span>
+              <strong>{label}</strong>
+              {index < 3 && <i aria-hidden="true">→</i>}
+            </div>
+          ))}
+        </div>
+      </header>
+
+      <section id="experience" className="section">
+        <div className="container">
+          <div className="section-heading" data-reveal>
+            <div>
+              <p className="eyebrow">Professional experience</p>
+              <h2>Where I&apos;ve worked.</h2>
+            </div>
+            <p>
+              A career built from machine learning and analytics into enterprise
+              data engineering — and now GenAI development.
+            </p>
+          </div>
+
+          <div className="experience-list">
+            {experience.map((job, index) => (
               <article
-                key={project.number}
-                className="group relative min-h-[520px] overflow-hidden rounded-[32px] border border-white/10 bg-zinc-950 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 md:p-10"
+                className={`experience-item${index >= 4 ? " earlier-role" : ""}`}
+                key={job.dates + job.role}
+                data-reveal
               >
-                <div
-                  className={`absolute -right-32 -top-32 h-[430px] w-[430px] rounded-full ${project.glow} blur-[115px] transition-transform duration-700 group-hover:scale-125`}
-                />
-
-                <div className="relative z-10 flex min-h-[440px] flex-col justify-between">
-                  <div>
-                    <p className="text-sm uppercase tracking-[0.2em] text-zinc-500">
-                      {project.number} · {project.category}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="mb-4 text-sm leading-6 text-zinc-500">
-                      {project.tech}
-                    </p>
-
-                    <h3 className="text-4xl font-semibold tracking-[-0.04em] md:text-5xl">
-                      {project.title}
-                      <span className="block text-zinc-500">
-                        {project.subtitle}
-                      </span>
-                    </h3>
-
-                    <p className="mt-6 max-w-xl leading-7 text-zinc-400">
-                      {project.description}
-                    </p>
-
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-all duration-300 hover:scale-105 hover:bg-zinc-200"
-                      >
-                        Live Demo ↗
-                      </a>
-
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:border-white/30 hover:bg-white hover:text-black"
-                      >
-                        GitHub ↗
-                      </a>
+                <div className="experience-meta">
+                  <p>{job.dates}</p>
+                  <span>{job.location}</span>
+                </div>
+                <div className="experience-body">
+                  <div className="job-heading">
+                    <div>
+                      <h3>{job.company}</h3>
+                      <p>{job.role}</p>
                     </div>
+                    {job.current && <span className="current-badge">Current</span>}
+                  </div>
+                  <p className="job-summary">{job.summary}</p>
+                  {job.highlights.length > 0 && (
+                    <ul>
+                      {job.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="tags">
+                    {job.skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
+                    ))}
                   </div>
                 </div>
               </article>
@@ -321,299 +298,189 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Experience */}
-      <section
-        id="experience"
-        className="scroll-mt-16 border-t border-white/10 px-6 py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Experience
-          </p>
-
-          <h2 className="mb-20 max-w-5xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl md:text-7xl">
-            Building systems
-            <span className="block text-zinc-500">
-              people actually use.
-            </span>
-          </h2>
-
-          {/* Solar */}
-          <div className="grid gap-8 border-t border-white/10 py-12 transition-colors hover:border-white/20 md:grid-cols-[1fr_2fr] md:py-16">
+      <section id="projects" className="section section-alt">
+        <div className="container">
+          <div className="section-heading" data-reveal>
             <div>
-              <p className="text-sm text-zinc-500">
-                Apr 2025 — Present
-              </p>
-
-              <p className="mt-2 text-sm text-zinc-600">
-                San Diego, California
-              </p>
+              <p className="eyebrow">Selected projects</p>
+              <h2>What I&apos;ve built.</h2>
             </div>
-
-            <div>
-              <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Solar Turbines
-              </h3>
-
-              <p className="mt-2 text-lg text-zinc-500">
-                Data Engineer
-              </p>
-
-              <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-400 md:text-lg">
-                Designing enterprise data pipelines and analytics solutions
-                across manufacturing systems using Snowflake, Matillion,
-                Python, SQL, Oracle and AWS.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {solarSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <p>
+              Public projects that demonstrate practical data architecture,
+              analytics, and machine-learning engineering.
+            </p>
           </div>
 
-          {/* Fluidra */}
-          <div className="grid gap-8 border-t border-white/10 py-12 transition-colors hover:border-white/20 md:grid-cols-[1fr_2fr] md:py-16">
-            <div>
-              <p className="text-sm text-zinc-500">
-                Oct 2024 — Apr 2025
-              </p>
-
-              <p className="mt-2 text-sm text-zinc-600">
-                Carlsbad, California
-              </p>
+          <div className="professional-work" data-reveal data-tilt>
+            <div className="professional-label">
+              <span>Professional work</span>
+              <p>Details intentionally generalized</p>
             </div>
-
             <div>
-              <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Fluidra North America
-              </h3>
-
-              <p className="mt-2 text-lg text-zinc-500">
-                Customer Data Specialist
-              </p>
-
-              <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-400 md:text-lg">
-                Built Snowflake data pipelines, executive analytics,
-                automation workflows and machine-learning forecasting
-                solutions supporting North American operations.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {fluidraSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* SamTrans */}
-          <div className="grid gap-8 border-y border-white/10 py-12 transition-colors hover:border-white/20 md:grid-cols-[1fr_2fr] md:py-16">
-            <div>
-              <p className="text-sm text-zinc-500">
-                Jun 2024 — Oct 2024
-              </p>
-
-              <p className="mt-2 text-sm text-zinc-600">
-                San Jose, California
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                San Mateo County Transit District
-              </h3>
-
-              <p className="mt-2 text-lg text-zinc-500">
-                Data Engineer
-              </p>
-
-              <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-400 md:text-lg">
-                Developed operational analytics and automated business
-                processes using Power BI, Python, Power Automate and OCR
-                technologies.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {samtransSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section
-        id="about"
-        className="scroll-mt-16 border-t border-white/10 px-6 py-24 md:py-40"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-10 text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            About Me
-          </p>
-
-          <div className="grid gap-16 md:grid-cols-[1.4fr_1fr]">
-            <div>
-              <h2 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl md:text-7xl">
-                Data is useful
-                <span className="block text-zinc-500">
-                  when it changes a decision.
-                </span>
-              </h2>
-            </div>
-
-            <div className="flex flex-col justify-end">
-              <p className="text-lg leading-8 text-zinc-400">
-                I&apos;m Jaskirat, a Data Engineer based in San Diego. I enjoy
-                taking messy, disconnected data and turning it into systems
-                that people can actually trust and use.
-              </p>
-
-              <p className="mt-6 text-lg leading-8 text-zinc-400">
-                My work sits at the intersection of data engineering,
-                analytics, cloud platforms and applied AI — from building
-                enterprise pipelines in Snowflake to experimenting with
-                intelligent data applications.
-              </p>
-
-              <p className="mt-6 text-lg leading-8 text-zinc-400">
-                I hold a Master&apos;s degree in Computer Science from San
-                Diego State University and I&apos;m especially interested in
-                the future of AI-powered data engineering.
+              <p className="project-type">Enterprise GenAI · Solar Turbines</p>
+              <h3>AI agents for business and operational knowledge</h3>
+              <p>
+                Building agents across Snowflake and AWS Bedrock that work with
+                governed databases and technical documents, call analytical
+                tools, and give internal teams faster access to contextual
+                answers.
               </p>
             </div>
           </div>
 
-          {/* About Cards */}
-          <div className="mt-24 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                label: "Focus",
-                title: "Data Engineering",
-                text: "Building scalable, reliable pipelines and data platforms.",
-              },
-              {
-                label: "Exploring",
-                title: "AI + Data Agents",
-                text: "Creating intelligent interfaces between people and enterprise data.",
-              },
-              {
-                label: "Based In",
-                title: "San Diego, CA",
-                text: "Building data products at the intersection of technology and real-world operations.",
-              },
-            ].map((card) => (
-              <div
-                key={card.title}
-                className="group rounded-[28px] border border-white/10 bg-zinc-950 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 hover:bg-zinc-900"
+          <div className="project-grid">
+            {projects.map((project, index) => (
+              <article
+                className="project-card"
+                key={project.title}
+                data-reveal
+                data-tilt
+                style={{ "--delay": `${index * 90}ms` } as React.CSSProperties}
               >
-                <p className="text-sm uppercase tracking-[0.2em] text-zinc-600">
-                  {card.label}
-                </p>
-
-                <p className="mt-12 text-2xl font-semibold">
-                  {card.title}
-                </p>
-
-                <p className="mt-3 leading-7 text-zinc-500 transition-colors group-hover:text-zinc-400">
-                  {card.text}
-                </p>
-              </div>
+                <div>
+                  <div className="project-topline">
+                    <div className="project-number">0{index + 1}</div>
+                    <span>Architecture preview</span>
+                  </div>
+                  <div className="project-flow" aria-label={`${project.title} architecture`}>
+                    {project.flow.map((step, stepIndex) => (
+                      <div key={step}>
+                        <span>{step}</span>
+                        {stepIndex < project.flow.length - 1 && (
+                          <i aria-hidden="true">→</i>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="project-type">{project.label}</p>
+                  <h3>{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
+                </div>
+                <div>
+                  <p className="project-tech">{project.tech}</p>
+                  <div className="project-links">
+                    <ExternalLink href={project.demo} primary>
+                      Live demo
+                    </ExternalLink>
+                    <ExternalLink href={project.github}>GitHub</ExternalLink>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Contact */}
-      <section
-        id="contact"
-        className="relative scroll-mt-16 border-t border-white/10 px-6 py-24 md:py-40"
-      >
-        <div className="pointer-events-none absolute bottom-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-blue-500/[0.05] blur-[150px]" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <p className="mb-8 text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Contact
-          </p>
-
-          <h2 className="max-w-5xl text-5xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-6xl md:text-8xl">
-            Let&apos;s build
-            <span className="block text-zinc-500">
-              something useful.
-            </span>
-          </h2>
-
-          <p className="mt-10 max-w-2xl text-lg leading-8 text-zinc-400 md:text-xl">
-            Interested in data engineering, cloud platforms, analytics, or
-            AI-powered data products? Let&apos;s connect.
-          </p>
-
-          <div className="mt-12 flex flex-wrap gap-4">
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=jaskiratnandhra@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-105 hover:bg-zinc-200"
-            >
-              Email ↗
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/-jaskirat-singh-nandhra/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:bg-white hover:text-black"
-            >
-              LinkedIn ↗
-            </a>
-
-            <a
-              href="https://github.com/jaskiratnandhra"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:bg-white hover:text-black"
-            >
-              GitHub ↗
-            </a>
-
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:bg-white hover:text-black"
-            >
-              Resume ↗
-            </a>
+          <div className="more-projects" data-reveal>
+            <p>More work</p>
+            <div>
+              <a
+                href="https://iot-sensor-real-time-streaming-analytics.streamlit.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Real-Time IoT Sensor Analytics <Arrow />
+              </a>
+              <a
+                href="https://batch-sensor-upload-to-bronze-silver-gold-lakehouse-aws.streamlit.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Bronze / Silver / Gold Sensor Lakehouse <Arrow />
+              </a>
+              <a
+                href="https://github.com/jaskiratnandhra"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View all projects on GitHub <Arrow />
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-6 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Jaskirat Singh Nandhra</p>
+      <section id="about" className="section">
+        <div className="container about-layout" data-reveal>
+          <div>
+            <p className="eyebrow">About me</p>
+            <h2>
+              Data engineer by foundation.
+              <span>GenAI developer by direction.</span>
+            </h2>
+          </div>
+          <div className="about-body">
+            <p>
+              I&apos;m a GenAI Developer and Data Engineer based in San Diego.
+              My background spans machine learning, analytics, automation,
+              cloud data platforms, and enterprise manufacturing systems.
+            </p>
+            <p>
+              Today, I bring those layers together to build AI agents that are
+              grounded in reliable data, useful business context, and systems
+              people can actually trust.
+            </p>
 
-          <a href="#" className="transition-colors hover:text-white">
-            Back to top ↑
-          </a>
+            <div className="credentials">
+              <div>
+                <span>Education</span>
+                <strong>M.S. Computer Science</strong>
+                <p>San Diego State University · 2024</p>
+              </div>
+              <div>
+                <span>Certification</span>
+                <strong>SnowPro Core Certified</strong>
+                <p>Snowflake · 2026</p>
+              </div>
+              <div>
+                <span>Speaking</span>
+                <strong>San Diego Python Users Group</strong>
+                <p>Your AI Agent Is Only as Good as Your Data Platform</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="container skills" data-reveal>
+          {skillGroups.map(([title, items]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{items}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="contact">
+        <div className="container contact-content" data-reveal>
+          <p className="eyebrow">Contact</p>
+          <h2>Let&apos;s build something useful.</h2>
+          <p>
+            I&apos;m always interested in thoughtful conversations about
+            enterprise AI, data platforms, and practical technology.
+          </p>
+          <div className="hero-actions">
+            <a
+              className="button button-primary"
+              href="mailto:jaskiratnandhra@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Email me <Arrow />
+            </a>
+            <ExternalLink href="https://www.linkedin.com/in/-jaskirat-singh-nandhra/">
+              LinkedIn
+            </ExternalLink>
+            <ExternalLink href="https://github.com/jaskiratnandhra">
+              GitHub
+            </ExternalLink>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div className="container footer-content">
+          <p>© 2026 Jaskirat Singh Nandhra</p>
+          <p>GenAI Developer · Data Engineer · San Diego</p>
+          <a href="#top">Back to top ↑</a>
         </div>
       </footer>
     </main>

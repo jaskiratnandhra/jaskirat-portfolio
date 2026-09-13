@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jaskirat Singh Nandhra | Data Engineer",
+  title: "Jaskirat Singh Nandhra | GenAI Developer & Data Engineer",
   description:
-    "Portfolio of Jaskirat Singh Nandhra — Data Engineer specializing in Snowflake, Python, AWS, analytics, and AI-powered data applications.",
+    "Portfolio of Jaskirat Singh Nandhra — GenAI Developer and Snowflake Data Engineer building enterprise AI agents, governed data platforms, and intelligent applications.",
   keywords: [
     "Jaskirat Singh Nandhra",
+    "GenAI Developer",
+    "AI Agents",
     "Data Engineer",
     "Snowflake",
     "Python",
     "AWS",
     "Data Engineering",
-    "AI Engineer",
+    "Enterprise AI",
     "San Diego",
   ],
   authors: [{ name: "Jaskirat Singh Nandhra" }],
